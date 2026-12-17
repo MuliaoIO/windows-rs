@@ -24,6 +24,12 @@ impl Environment {
         options.create_environment(handler)
     }
 
+    /// The environment's COM object (`ICoreWebView2Environment`), for WebView2 interfaces this
+    /// crate does not wrap, such as `ICoreWebView2Environment3::CreateCoreWebView2CompositionController`.
+    pub fn as_unknown(&self) -> &IUnknown {
+        (&self.0).into()
+    }
+
     /// Starts creating a [`Controller`] hosted in a raw window handle.
     ///
     /// `parent` must be a valid window handle owned by the calling thread. Keep it valid through

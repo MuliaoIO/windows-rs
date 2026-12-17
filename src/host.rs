@@ -72,6 +72,21 @@ impl WebViewHost {
         WebViewHostBuilder::new()
     }
 
+    /// Makes a host from an environment and a controller created from it (see
+    /// [`Controller::from_unknown`]). The host owns both from here on, as if it had created them.
+    pub fn from_parts(environment: Environment, controller: Controller) -> Result<Self> {
+        let webview = controller.webview()?;
+        Ok(WebViewHost {
+            webview,
+            state: Rc::new(HostState {
+                registrations: RefCell::new(Vec::new()),
+                controller: Rc::new(controller),
+                close_state: RefCell::new(CloseState::Open),
+            }),
+            _environment: Rc::new(environment),
+        })
+    }
+
     /// Returns the hosted browser.
     pub fn webview(&self) -> &WebView {
         &self.webview

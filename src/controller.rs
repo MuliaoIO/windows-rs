@@ -111,6 +111,13 @@ impl ControllerOptions {
 pub struct Controller(pub(crate) ICoreWebView2Controller);
 
 impl Controller {
+    /// Wraps a controller created outside this crate: `controller` is anything that answers
+    /// `ICoreWebView2Controller`, such as a composition controller made from
+    /// [`Environment::as_unknown`].
+    pub fn from_unknown(controller: &IUnknown) -> Result<Self> {
+        Ok(Self(controller.cast()?))
+    }
+
     /// Returns the [`WebView`] used to navigate and script the hosted browser.
     pub fn webview(&self) -> Result<WebView> {
         unsafe { Ok(WebView(self.0.CoreWebView2()?)) }
